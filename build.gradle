@@ -184,7 +184,7 @@ shadowJar {
     exclude("META-INF/*.DSA")
     exclude("META-INF/*.RSA")
 
-    // Kestra runs on Linux only, so drop the unused macOS and Windows GraalPy native payloads.
+    // Drop GraalPy native payloads for macOS and Windows hosts, Kestra images only ship Linux (amd64, aarch64).
     exclude("META-INF/resources/windows/**")
     exclude("META-INF/resources/darwin/**")
 }
