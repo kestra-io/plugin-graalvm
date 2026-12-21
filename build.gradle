@@ -184,10 +184,7 @@ shadowJar {
     exclude("META-INF/*.DSA")
     exclude("META-INF/*.RSA")
 
-    // GraalPy resolves its native resources per platform through META-INF/resources/<os>/<arch>/native.files,
-    // each list being self-contained. Kestra runs on Linux only, so drop the macOS and Windows payloads (~30 MB
-    // compressed). Excludes apply to every copy despite duplicatesStrategy=INCLUDE.
-    // libpython/ensurepip and idlelib are kept: they are listed in libpython.files, which GraalPy uses on extraction.
+    // Kestra runs on Linux only, so drop the unused macOS and Windows GraalPy native payloads.
     exclude("META-INF/resources/windows/**")
     exclude("META-INF/resources/darwin/**")
 }
