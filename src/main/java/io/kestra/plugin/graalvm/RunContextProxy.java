@@ -45,6 +45,11 @@ public class RunContextProxy extends RunContext {
     }
 
     @Override
+    public Traces traces() {
+        return delegate.traces();
+    }
+
+    @Override
     public String render(String inline) throws IllegalVariableEvaluationException {
         return delegate.render(inline);
     }
@@ -52,6 +57,11 @@ public class RunContextProxy extends RunContext {
     @Override
     public Object renderTyped(String inline) throws IllegalVariableEvaluationException {
         return delegate.renderTyped(inline);
+    }
+
+    @Override
+    public Object renderTyped(String inline, Map<String, Object> variables) throws IllegalVariableEvaluationException {
+        return delegate.renderTyped(inline, variables);
     }
 
     @Override
